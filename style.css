@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+:root {
+    --dark-bg: #0D0D11; /* Preto/Azul muito escuro */
+    --primary-glow: #9F2BFF; /* Roxo Neon */
+    --secondary-glow: #00E5FF; /* Ciano Neon */
+    --text-color: #E0E0E0;
+    --font-title: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+body {
+    background-image: linear-gradient(rgba(13, 13, 17, 0.95), rgba(13, 13, 17, 1)), url("./assets/trin-wa-F6J2YEy6U8A-unsplash.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    background-attachment: fixed;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+}
+
+body *,
+:root {
+    font-family: var(--font-body);
+    line-height: 160%;
+}
+
+header {
+    padding-top: 2rem;
+    text-align: center;
+}
+
+header img {
+    width: 15rem;
+}
+
+main {
+    max-width: 36rem;
+    width: 90%;
+    margin: 3rem auto;
+}
+
+section {
+    background-image: linear-gradient(90deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+    border-radius: 0.625rem;
+    padding-top: 4px;
+}
+
+section>div {
+    padding: 2rem;
+    padding-top: 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #1c1824;
+}
+
+/* Título com efeito Neon */
+.glowing-title {
+    font-family: var(--font-title);
+    color: #fff;
+    text-align: center;
+    font-size: clamp(1.8rem, 5vw, 2.2rem); /* Tamanho de fonte responsivo */
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    /* Efeito de brilho neon */
+    text-shadow:
+        0 0 5px #fff,
+        0 0 8px #fff,
+        0 0 15px var(--primary-glow),
+        0 0 25px var(--primary-glow);
+}
+
+
+section p {
+    letter-spacing: -0.18px;
+    color: #A1A1AA;
+}
+
+/* Animações */
+main section {
+    opacity: 0;
+    transform: translateY(2rem);
+
+    animation-name: appear;
+    animation-duration: 700ms;
+    animation-fill-mode: forwards;
+}
+
+@keyframes appear {
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0;
+}
+
+input,
+select {
+    all: unset;
+    border: 2px solid var(--primary-glow);
+    border-radius: 0.5rem;
+    padding: 0.675rem;
+    font-size: 0.875rem;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input {
+    flex: 1;
+}
+
+input:focus, select:focus {
+    border-color: var(--secondary-glow);
+    box-shadow: 0 0 10px var(--secondary-glow);
+}
+
+/* Botão Gamer */
+.gamer-button {
+    width: 100%;
+    background-color: transparent;
+    border: 2px solid var(--secondary-glow);
+    color: var(--secondary-glow);
+    padding: 0.675rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(10% 0%, 100% 0%, 100% 75%, 90% 100%, 0% 100%, 0% 25%);
+    box-shadow: 0 0 8px var(--secondary-glow), inset 0 0 5px var(--secondary-glow);
+}
+
+.gamer-button:hover:not(:disabled) {
+    background-color: var(--secondary-glow);
+    color: var(--dark-bg);
+    box-shadow: 0 0 20px var(--secondary-glow), 0 0 30px var(--secondary-glow);
+}
+
+.gamer-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+    background-color: #333;
+    border-color: #555;
+    color: #777;
+}
+
+#aiResponse {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    border-left: 4px solid var(--secondary-glow);
+    margin-top: 1.25rem;
+}
+
+#aiResponse ul {
+    padding-left: 1.5rem;
+    opacity: 0.8;
+}
+
+#aiResponse p {
+    color: white;
+}
+
+.loading {
+    animation: pulse 1s infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}

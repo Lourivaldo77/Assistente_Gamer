@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500&display=swap"
+        rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLW Agents | Modo Gamer</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <header>
+        <img src="./assets/logo.png" alt="Logo sports NLW">
+    </header>
+
+    <main>
+        <section>
+            <div>
+                <h2 class="glowing-title">Assistente de Meta</h2>
+                <p>Pergunte sobre estratégias, build e dicas para seus jogos!</p>
+
+                <form id="form">
+                    <input id="apiKey" type="password" placeholder="(opcional) API KEY - server proxy recomendado" style="display:none">
+                    <p style="font-size:0.85rem;color:#A1A1AA;margin-top:0.5rem">A aplicação usa um proxy servidor para manter sua API key segura. Configure `GEMINI_API_KEY` no servidor e rode `npm start`.</p>
+                    <select id="gameSelect">
+                        <option value="">Selecione um jogo</option>
+                        <option value="valorant">Valorant</option>
+                        <option value="lol">League of Legends</option>
+                        <option value="cs">CS:GO</option>
+                        <option value="fortnite">Fortnite</option>
+                        <option value="apex">Apex Legends</option>
+                        <option value="warzone">Call of Duty: Warzone</option>
+                    </select>
+
+                    <input id="questionInput" type="text" placeholder="Ex: Melhor build para ADC..." required>
+                    <button id="askButton" class="gamer-button">Perguntar</button>
+                </form>
+
+                <div id="aiResponse" class="hidden">
+                    <div class="response-content">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://unpkg.com/showdown/dist/showdown.min.js"></script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
